@@ -1,0 +1,96 @@
+# Parameters for Config:
+# ==============================================================================
+Config.adam_beta1 = 0.9
+Config.adam_beta2 = 0.99
+Config.adam_eps = 1e-15
+Config.batch_size = 4096
+Config.cast_rays_in_eval_step = True
+Config.cast_rays_in_train_step = True
+Config.checkpoint_dir = '/path/to/output/lofec_bike'
+Config.checkpoint_every = 5000
+Config.checkpoint_keep = 2
+Config.data_dir = '/path/to/LOM/bike/low'
+Config.dataset_loader = 'blender'
+Config.distortion_loss_curve_fn = \
+    (@math.power_ladder, {'p': -0.25, 'premult': 10000.0})
+Config.distortion_loss_mult = 0.01
+Config.distortion_loss_target = 'tdist'
+Config.factor = 0
+Config.far = 6.0
+Config.grad_max_norm = 0.0
+Config.grad_max_val = 0.0
+Config.lr_delay_mult = 1e-08
+Config.lr_delay_steps = 1000
+Config.lr_final = 6.25e-05
+Config.lr_init = 0.000625
+Config.max_steps = 10000
+Config.near = 2.0
+Config.param_regularizers = \
+    {'grid_0': (10, @jnp.mean, 2, 1),
+     'grid_1': (10, @jnp.mean, 2, 1),
+     'grid_2': (10, @jnp.mean, 2, 1)}
+Config.phase37_color_loss_mult = 1e-08
+Config.phase37_contrast = 10.0
+Config.phase37_control_loss_mult = 0.001
+Config.phase37_eta = 0.45
+Config.phase37_low_only_concealment = True
+Config.phase37_structure_loss_mult = 0.001
+Config.phase37_use_tone_loss = True
+Config.phase43_clean_mean_loss_mult = 0.002
+Config.phase43_clean_mean_target = 0.5
+Config.phase43_identifiable_concealment = True
+Config.phase43_phi_luma_ratio_mult = 0.005
+Config.phase43_phi_max = 0.98
+Config.phase43_phi_min = 0.02
+Config.phase43_phi_ray_smooth_mult = 0.001
+Config.phase43_phi_saturation_mult = 0.0005
+Config.phase49_exposure_anchor_mode = 'logmean_warmup'
+Config.phase49_logmean_eps = 1e-06
+Config.phase49_logmean_tau = 0.46
+Config.phase52_exposure_warmup_duration_frac = 0.3
+Config.phase52_exposure_warmup_start_frac = 0.1
+Config.print_every = 50
+Config.render_chunk_size = 8192
+Config.spline_interlevel_params = {'blurs': (0.03, 0.003), 'mults': 0.01}
+Config.train_render_every = 0
+Config.visualize_every = 1000000000
+
+# Parameters for HashEncoding:
+# ==============================================================================
+HashEncoding.hash_map_size = 2097152
+HashEncoding.max_grid_size = 8192
+HashEncoding.scale_supersample = 1.0
+
+# Parameters for MLP:
+# ==============================================================================
+MLP.bottleneck_width = 256
+MLP.density_activation = @math.safe_exp
+MLP.disable_density_normals = True
+MLP.net_depth = 1
+MLP.net_depth_viewdirs = 3
+MLP.net_width = 64
+MLP.net_width_viewdirs = 256
+MLP.skip_layer_dir = 2
+MLP.unscented_mip_basis = 'hexify'
+MLP.unscented_scale_mult = 0.5
+MLP.warp_fn = @coord.contract
+
+# Parameters for Model:
+# ==============================================================================
+Model.bg_intensity_range = (0, 0)
+Model.grid_params_per_level = \
+    ({'max_grid_size': 512, 'num_features': 1},
+     {'max_grid_size': 2048, 'num_features': 1},
+     {'num_features': 4})
+Model.mlp_params_per_level = \
+    ({'disable_rgb': True},
+     {'disable_rgb': True},
+     {'concealment_bias': -1.3,
+      'concealment_conv_kernel_size': 3,
+      'concealment_feature_gating': 'coarse_25',
+      'concealment_global_init': 0.0,
+      'concealment_mode': 'global_local',
+      'enable_concealment_field': True})
+Model.num_glo_features = 0
+Model.raydist_fn = None
+Model.sampling_strategy = ((0, 0, 64), (1, 1, 64), (2, 2, 32))

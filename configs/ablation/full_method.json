@@ -1,0 +1,20 @@
+{
+  "_description": "Ablation full_method: phi-aware low-light rendering with safe contribution-aware loss weighting and all paper regularizers enabled.",
+  "use_phi": true,
+  "use_phi_transmittance": true,
+  "phi_min": 0.05,
+  "phi0": 1.0,
+  "render_mode": "low_light",
+  "use_contrib_sampling": true,
+  "contrib_mode": "loss_weight",
+  "contrib_threshold": 0.0,
+  "contrib_warmup_steps": 1000,
+  "contrib_min_keep": 1,
+  "contrib_weight_eps": 1e-6,
+  "use_L_con": true,
+  "use_L_smooth": true,
+  "use_L_stab": true,
+  "lambda_con": 0.001,
+  "lambda_smooth": 0.001,
+  "lambda_stab": 0.001
+}

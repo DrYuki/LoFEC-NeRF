@@ -1,0 +1,66 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env/
+.envs/
+
+# Large data and experiment artifacts
+data/
+ckpts/
+external_ckpts/
+results/
+logs/
+wandb/
+runs/
+outputs/
+lightning_logs/
+benchmarks/
+
+# Model weights and numeric checkpoint arrays
+checkpoint_*/
+*.ckpt
+*.pth
+*.pt
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.msgpack
+*.safetensors
+*.ocdbt
+
+# Rendered media and bulky visual outputs
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.exr
+
+# CUDA/Python build products
+build/
+dist/
+*.egg-info/
+*.so
+*.o
+.ninja_*
+
+# Archives belong in release assets, not git history
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/

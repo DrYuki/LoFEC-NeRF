@@ -1,0 +1,20 @@
+{
+  "_description": "Ablation phi_ngp: HashGrid NGP with phi branch and phi-aware low-light transmittance, without contribution-aware weighting.",
+  "use_phi": true,
+  "use_phi_transmittance": true,
+  "phi_min": 0.05,
+  "phi0": 1.0,
+  "render_mode": "low_light",
+  "use_contrib_sampling": false,
+  "contrib_mode": "off",
+  "contrib_threshold": 0.0,
+  "contrib_warmup_steps": 0,
+  "contrib_min_keep": 1,
+  "contrib_weight_eps": 1e-6,
+  "use_L_con": true,
+  "use_L_smooth": true,
+  "use_L_stab": false,
+  "lambda_con": 0.001,
+  "lambda_smooth": 0.001,
+  "lambda_stab": 0.0
+}
